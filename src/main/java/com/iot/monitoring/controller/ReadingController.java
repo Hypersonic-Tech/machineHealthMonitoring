@@ -1,3 +1,4 @@
+
 package com.iot.monitoring.controller;
 
 import com.iot.monitoring.model.SensorReading;
@@ -12,6 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/readings")
+@CrossOrigin(origins = "http://localhost:5173")
 public class ReadingController {
 
     private final ReadingService readingService;
@@ -22,8 +24,12 @@ public class ReadingController {
     }
 
     @PostMapping
-    public ResponseEntity<SensorReading> submitReading(@Valid @RequestBody SensorReading reading) {
-        SensorReading savedReading = readingService.processAndSaveReading(reading);
+    public ResponseEntity<SensorReading> submitReading(
+            @Valid @RequestBody SensorReading reading) {
+
+        SensorReading savedReading =
+                readingService.processAndSaveReading(reading);
+
         return new ResponseEntity<>(savedReading, HttpStatus.CREATED);
     }
 
@@ -33,7 +39,10 @@ public class ReadingController {
     }
 
     @GetMapping("/{equipmentId}")
-    public ResponseEntity<List<SensorReading>> getReadingsByEquipment(@PathVariable String equipmentId) {
-        return ResponseEntity.ok(readingService.getReadingsByEquipment(equipmentId));
+    public ResponseEntity<List<SensorReading>> getReadingsByEquipment(
+            @PathVariable String equipmentId) {
+
+        return ResponseEntity.ok(
+                readingService.getReadingsByEquipment(equipmentId));
     }
 }
